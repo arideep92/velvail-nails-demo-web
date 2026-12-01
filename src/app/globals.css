@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #f8f5f0;
+  --bg-blush: #f1e4e2;
+  --bg-card: #fcfaf7;
+  --bg-burgundy: #381d28;
+  --text-espresso: #28201f;
+  --text-taupe: #81736d;
+  --accent-rose: #b77d83;
+  --accent-gold: #b89a69;
+  --border-hairline: rgba(40, 32, 31, 0.12);
+  --border-blush: rgba(183, 125, 131, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-blush: var(--bg-blush);
+  --color-card: var(--bg-card);
+  --color-burgundy: var(--bg-burgundy);
+  --color-espresso: var(--text-espresso);
+  --color-taupe: var(--text-taupe);
+  --color-rose: var(--accent-rose);
+  --color-gold: var(--accent-gold);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #f1e4e2;
+  color: #28201f;
+}
+
+/* Editorial focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #b77d83;
+  outline-offset: 3px;
+}
+
+.editorial-divider {
+  height: 1px;
+  background-color: rgba(40, 32, 31, 0.12);
+}
+
+.editorial-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-taupe);
 }
